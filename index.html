@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌹 Mi Agenda Personal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 📱 Header Minimalista -->
+    <header class="agenda-header">
+        <h1 class="titulo-principal">Mi Agenda</h1>
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </header>
+
+    <!-- 🎯 Menú Principal -->
+    <nav class="menu-principal" id="menuPrincipal">
+        <button class="menu-item active" onclick="mostrarVista('calendario')">
+            📅 Calendario
+        </button>
+        <button class="menu-item" onclick="mostrarVista('tareas')">
+            📝 Tareas
+        </button>
+        <button class="menu-item" onclick="mostrarVista('registro')">
+            💧 Registro Diario
+        </button>
+        <button class="menu-item" onclick="mostrarVista('colores')">
+            🎨 Colores
+        </button>
+    </nav>
+
+    <!-- 📅 Vista Calendario -->
+    <main class="contenido-principal" id="vistaCalendario">
+        <div class="calendario-container">
+            <div class="calendario-header">
+                <button onclick="mesAnterior()">‹</button>
+                <h2 id="mesActual">Agosto 2025</h2>
+                <button onclick="mesSiguiente()">›</button>
+            </div>
+            
+            <div class="calendario-grid" id="calendarioGrid">
+                <!-- Generado dinámicamente -->
+            </div>
+        </div>
+    </main>
+
+    <!-- 📝 Vista Tareas -->
+    <main class="contenido-principal oculto" id="vistaTareas">
+        <div class="tareas-container">
+            <h3>Tareas Rápidas</h3>
+            <div class="lista-tareas" id="listaTareas">
+                <!-- Lista dinámica -->
+            </div>
+            <div class="agregar-tarea">
+                <input type="text" id="nuevaTarea" placeholder="Nueva tarea...">
+                <button onclick="agregarTarea()">+</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- 💧 Vista Registro Diario -->
+    <main class="contenido-principal oculto" id="vistaRegistro">
+        <div class="registro-container">
+            <h3>Mi día de hoy</h3>
+            <div class="registro-item">
+                <label>Estado emocional:</label>
+                <div class="humor-selector">
+                    <span class="humor" onclick="seleccionarHumor('😊')">😊</span>
+                    <span class="humor" onclick="seleccionarHumor('😐')">😐</span>
+                    <span class="humor" onclick="seleccionarHumor('😔')">😔</span>
+                    <span class="humor" onclick="seleccionarHumor('😡')">😡</span>
+                    <span class="humor" onclick="seleccionarHumor('😴')">😴</span>
+                </div>
+            </div>
+            
+            <div class="registro-item">
+                <label>¿Tomaste agua?</label>
+                <div class="agua-tracker">
+                    <div class="vaso" onclick="toggleAgua(1)">💧</div>
+                    <div class="vaso" onclick="toggleAgua(2)">💧</div>
+                    <div class="vaso" onclick="toggleAgua(3)">💧</div>
+                    <div class="vaso" onclick="toggleAgua(4)">💧</div>
+                    <div class="vaso" onclick="toggleAgua(5)">💧</div>
+                </div>
+            </div>
+            
+            <div class="registro-item">
+                <label>¿Cumpliste tu objetivo?</label>
+                <div class="objetivo-check">
+                    <button class="check-btn" onclick="toggleObjetivo(true)">✓ Sí</button>
+                    <button class="check-btn" onclick="toggleObjetivo(false)">○ No</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 🎨 Vista Colores -->
+    <main class="contenido-principal oculto" id="vistaColores">
+        <div class="colores-container">
+            <h3>Mis Colores</h3>
+            <div class="paleta-colores" id="paletaColores">
+                <div class="color-item" style="background: #FF1744" onclick="seleccionarColor('#FF1744')"></div>
+                <div class="color-item" style="background: #FFCDD2" onclick="seleccionarColor('#FFCDD2')"></div>
+                <div class="color-item" style="background: #D32F2F" onclick="seleccionarColor('#D32F2F')"></div>
+                <div class="color-item" style="background: #B71C1C" onclick="seleccionarColor('#B71C1C')"></div>
+                <div class="color-item" style="background: #F8BBD9" onclick="seleccionarColor('#F8BBD9')"></div>
+            </div>
+            <input type="color" id="colorPersonalizado" onchange="agregarColorPersonalizado()">
+        </div>
+    </main>
+
+    <!-- ➕ Modal Nuevo Evento -->
+    <div class="modal oculto" id="modalEvento">
+        <div class="modal-content">
+            <h3>Nuevo Evento</h3>
+            <input type="text" id="tituloEvento" placeholder="Título">
+            <input type="date" id="fechaEvento">
+            <input type="time" id="horaEvento">
+            <select id="colorEvento">
+                <option value="#FF1744">Rojo</option>
+                <option value="#FFCDD2">Rosa</option>
+                <option value="#D32F2F">Rojo oscuro</option>
+            </select>
+            <div class="repeticion">
+                <label>Repetir:</label>
+                <select id="repeticionEvento">
+                    <option value="nunca">Una vez</option>
+                    <option value="diario">Diariamente</option>
+                    <option value="semanal">Semanalmente</option>
+                    <option value="mensual">Mensualmente</option>
+                </select>
+            </div>
+            <button onclick="guardarEvento()">Guardar</button>
+            <button onclick="cerrarModal()">Cancelar</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
